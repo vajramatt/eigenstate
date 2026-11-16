@@ -2,6 +2,10 @@
 
 > Inherits from ~/code/AGENTS.md — read the root file for shared conventions.
 
+## Before you start
+
+`git fetch && git status -sb`. If behind and clean, `git pull --ff-only`; if diverged or dirty, ask Matthew first.
+
 ## What This Project Is
 
 Eigenstate is a fullscreen browser tool showing a persistent synthetic computational universe. All panes derive their content from shared state. No real inference or quantum computation takes place. Matthew's copy is configured for Cloudflare at screensaver.crossinginto.ai, with a companion listing prepared for crossinginto.ai/tools.
@@ -16,8 +20,9 @@ Vue 3, TypeScript, Vite, Canvas 2D, IndexedDB, Web Locks, Web Audio, and Cloudfl
 - `src/persistence`: versioned, checksummed snapshots and IndexedDB transactions.
 - `src/rendering`: theme registry and Canvas renderers.
 - `src/audio`: optional synthesized hum.
+- `src/components`: pane components (terminal, telemetry canvas, crash screen, homecoming card, etc.).
 - `src/App.vue`: panes, dialogs, shortcuts, lifecycle.
-- `scripts/build-sw.mjs`: versioned offline shell.
+- `scripts/build-sw.mjs`: versioned offline shell. `scripts/build-og.mjs`: OG image (runs in `build`).
 - `tests`: simulation, persistence, and lifecycle tests.
 
 ## Current State
@@ -35,11 +40,11 @@ This is a project-working agreement. It does not change copyright, repository ow
 ## Commands
 
 ```sh
-npm install
-npm run dev -- --port 5178
-npm test
-npm run build
-npm run deploy
+npm run dev -- --port 5178   # vite on 127.0.0.1
+npm test                     # node --experimental-strip-types --test tests/*.test.ts
+npm run typecheck            # vue-tsc --noEmit
+npm run build                # OG image + typecheck + vite build + service worker
+npm run deploy               # build + wrangler deploy (static assets only, screensaver.crossinginto.ai)
 ```
 
 ## Constraints
